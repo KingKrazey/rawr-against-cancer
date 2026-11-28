@@ -4,18 +4,25 @@ OBS progress bar and donation alerts for the RAWR fundraiser. Resize either sour
 
 ## OBS setup
 
-Add two **Browser** sources. Use https://rawr-against-cancer.kingkrazey.workers.dev with the paths below.
+In OBS, choose **Sources → + → Browser** for each widget. Copy its URL below, paste it into the **URL** field and set the width and height shown.
 
-| Source | Path | Width | Height |
-|---|---|---:|---:|
-| Progress | `/index.html` | 800 | 180 |
-| Alerts | `/alerts.html` | 760 | 220 |
+**Progress bar · 800 × 180**
+
+```text
+https://rawr-against-cancer.kingkrazey.workers.dev/index.html
+```
+
+**Donation alerts · 760 × 220**
+
+```text
+https://rawr-against-cancer.kingkrazey.workers.dev/alerts.html
+```
 
 Untick **Shutdown source when not visible** and **Refresh browser when scene becomes active**. Alerts are silent, hidden until a new donation and last about seven seconds. Use one alert source across scenes (Add Existing). Keep OBS running to receive alerts.
 
 ### Test without donating
 
-Add `?test=1` to either URL and refresh the source. The goal shows £75 / £200 and the alert shows a fictional £25 donation after one second. These are local demos; nothing is submitted to JustGiving or changed for anyone else. Remove `?test=1` before streaming. Test in a private scene.
+Open the [progress preview](https://rawr-against-cancer.kingkrazey.workers.dev/index.html?test=1) to see £75 of £200, or the [alert preview](https://rawr-against-cancer.kingkrazey.workers.dev/alerts.html?test=1) to see a fictional £25 donation. Both previews run only in the window you open. Use the URLs in the copy boxes above for the stream.
 
 ## !fcancer
 
@@ -86,13 +93,3 @@ Triggers > Commands > New Custom Command. In Simple Mode set trigger to `!fcance
 
 [Docs](https://docs.firebot.app/v5/core/commands)
 </details>
-
-## Rebel controller
-
-Open `/admin` and sign in with the shared Rebel login. Use **Open JustGiving** to check the latest total. Enter that full figure and the target each time. Record only the public name and amount. Leave hidden details blank. Give every donation a consistent reference, such as `jg-0001` for the oldest. Untick the alert when entering existing donations. Corrections and removals are silent. If another Rebel saves first, reload and check their entry before retrying.
-
-Updates go out as soon as a Rebel saves. The controller uses manual verification of the fundraiser. A new overlay receives the current total silently. An overlay reconnecting after an interruption catches up on new donations.
-
-## Hosting
-
-Cloudflare Workers serves the widgets. One SQLite-backed Durable Object stores the ledger and pushes updates to connected overlays. Deploy from main with Wrangler and set the Worker secret `REBEL_PASSWORD`. Use Node 24 and `npm test` for local checks. Keep the password in Cloudflare Secrets. The shared username is `RAWRRebel`.
