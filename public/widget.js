@@ -1,6 +1,11 @@
 const $=id=>document.getElementById(id);
 const demo=new URLSearchParams(location.search).get('test')==='1';
 const goal=document.body.dataset.mode==='goal';
+const roar=goal ? null : new Audio('dinosaur-rawr.mp3');
+if(roar){
+  roar.preload='auto';
+  roar.volume=0.5;
+}
 const pounds=pence=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:pence%100?2:0}).format(pence/100);
 let revision=null, retry=1000, busy=false;
 const queue=[];
@@ -25,6 +30,8 @@ function next(){
   $('alert-name').textContent=d.name;
   $('alert-amount').textContent=d.amount===null?'Donation received':pounds(d.amount);
   el.hidden=false;
+  roar.currentTime=0;
+  roar.play().catch(()=>{}); // A muted or autoplay-blocked source still shows the alert.
   setTimeout(()=>{el.classList.add('leaving');
     setTimeout(()=>{el.hidden=true;el.classList.remove('leaving');busy=false;next()},400);
   },6500);
