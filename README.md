@@ -18,7 +18,7 @@ https://rawr-against-cancer.kingkrazey.workers.dev/index.html
 https://rawr-against-cancer.kingkrazey.workers.dev/alerts.html
 ```
 
-Untick **Shutdown source when not visible** and **Refresh browser when scene becomes active**. Alerts are silent, hidden until a new donation and last about seven seconds. Use one alert source across scenes (Add Existing). Keep OBS running to receive alerts.
+Untick **Shutdown source when not visible** and **Refresh browser when scene becomes active**. Each new donation shows an alert for about seven seconds and plays a short dinosaur roar. To adjust its volume separately, tick **Control audio via OBS** on the alert Browser Source and use its fader in the Audio Mixer. Use one alert source across scenes (Add Existing). Keep OBS running to receive alerts.
 
 ### Test without donating
 
