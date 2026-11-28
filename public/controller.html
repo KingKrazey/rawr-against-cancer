@@ -1,0 +1,13 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rebel donation controller</title><link rel="stylesheet" href="/controller.css"><script type="module" src="/controller.js"></script></head><body><main><header><img src="/assets/logo.png" alt="RAWR Against Cancer"><h1>Rebel donation controller</h1></header>
+<form id="login"><label>Username<input name="username" autocomplete="username" required value="RAWRRebel"></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><p>Controller changes are recorded. Operator IP addresses are kept in the private audit log for seven days.</p><button>Sign in</button></form>
+<p id="message" role="status"></p>
+<section id="desk" hidden><nav><a href="https://www.justgiving.com/crowdfunding/rawragainstcancer" target="_blank" rel="noreferrer">Open JustGiving ↗</a><button id="reload">Reload entries</button><button id="logout">Sign out</button></nav>
+<form id="change"><label>Change<select name="action"><option value="add">Record a donation</option><option value="totals">Update totals only</option><option value="edit">Correct an entry</option><option value="remove">Remove an entry</option></select></label>
+<label id="select-row">Recorded entry<select name="entry"></select></label>
+<div class="pair"><label>Verified total on JustGiving (£)<input name="raised" type="number" min="0" max="1000000" step=".01" required></label><label>Target (£)<input name="goal" type="number" min=".01" max="1000000" step=".01" required></label></div>
+<p>Enter the full amount shown on JustGiving. Saving a donation uses this total once.</p>
+<label id="ref-row">Donation reference<input name="ref" maxlength="64" placeholder="e.g. jg-0002"><small>Use the same JustGiving reference across Rebels, or number donations from oldest to newest.</small></label>
+<div id="donor-row" class="pair"><label>Public name<input name="donor" maxlength="80" placeholder="Anonymous"></label><label>Public amount (£)<input name="amount" type="number" min=".01" max="1000000" step=".01" placeholder="Leave blank if hidden"></label></div>
+<label id="announce-row" class="check"><input name="announce" type="checkbox" checked>Show an alert on all live streams</label>
+<button id="save">Save change</button></form>
+<h2>Recorded donations</h2><ul id="history"></ul></section></main></body></html>
